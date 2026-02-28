@@ -1,169 +1,172 @@
 <p align="center">
-<img alt="Agentic RAG for Dummies Logo" src="assets/logo.png" width="350px">
+<img alt="Agentic RAG for Dummies 标志" src="assets/logo.png" width="350px">
 </p>
 
 <h1 align="center">Agentic RAG for Dummies</h1>
 
 <p align="center">
-  <strong>Build a production-ready Agentic RAG system with LangGraph, conversation memory, and human-in-the-loop query clarification</strong>
+  <strong>使用 LangGraph、对话记忆与人类参与式问题澄清，构建可用于生产的 Agentic RAG 系统</strong>
 </p>
 
 <p align="center">
-  <a href="#overview">Overview</a> •
-  <a href="#how-it-works">How It Works</a> •
-  <a href="#llm-provider-configuration">LLM Providers</a> •
-  <a href="#implementation">Implementation</a> •
-  <a href="#installation--usage">Installation & Usage</a> •
-  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#overview">概览</a> •
+  <a href="#how-it-works">工作原理</a> •
+  <a href="#llm-provider-configuration">LLM 提供方</a> •
+  <a href="#implementation">实现细节</a> •
+  <a href="#installation--usage">安装与使用</a> •
+  <a href="#troubleshooting">故障排查</a>
 </p>
 
 <p align="center">
-  <strong>Quickstart here 👉</strong> 
+  <strong>从这里快速开始 👉</strong> 
   <a href="https://colab.research.google.com/gist/GiovanniPasq/ddfc4a09d16b5b97c5c532b5c49f7789/agentic_rag_for_dummies.ipynb">
     <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
   </a>
 </p>
 
 <p align="center">
-  <img alt="Agentic RAG Demo" src="assets/demo.gif" width="650px">
+  <img alt="Agentic RAG 演示" src="assets/demo.gif" width="650px">
 </p>
 
 <p align="center">
-  <strong>If you like this project, a star ⭐️ would mean a lot :)</strong>
+  <strong>如果你喜欢这个项目，点个 Star ⭐️ 会对我帮助很大 :)</strong>
 </p>
 
-## Overview
+<a id="overview"></a>
+## 概览
 
-This repository demonstrates how to build an **Agentic RAG (Retrieval-Augmented Generation)** system using LangGraph with minimal code. It implements:
+本仓库演示如何使用 LangGraph 以尽量少的代码构建 **Agentic RAG（Retrieval-Augmented Generation，检索增强生成）** 系统。它包含：
 
-- 💬 **Conversation Memory**: Maintains context across multiple questions for natural dialogue
-- 🔄 **Query Clarification**: Automatically rewrites ambiguous queries or asks for clarification
-- 🔍 **Hierarchical Indexing**: Search small, specific chunks (Child) for precision, retrieve larger Parent chunks for context
-- 🤖 **Agent Orchestration**: Uses LangGraph to coordinate the entire workflow
-- 🧠 **Intelligent Evaluation**: Assesses relevance at the granular chunk level
-- ✅ **Self-Correction**: Re-queries if initial results are insufficient
-- 🔀 **Multi-Agent Map-Reduce**: Decomposes queries into parallel sub-queries for comprehensive answers
-
----
-
-### 🎯 Two Ways to Use This Repo
-
-**1️⃣ Learning Path: Interactive Notebook**  
-Step-by-step tutorial perfect for understanding core concepts. Start here if you're new to Agentic RAG or want to experiment quickly. Focuses on the essential workflow without advanced features to keep things simple.
-
-**2️⃣ Building Path: Modular Project**  
-Modular architecture where each component can be independently swapped. Use this approach if you want to build real applications or customize the system to your needs.
-
-**Examples of what you can customize:**
-- **LLM Provider**: Switch from Ollama to Claude, OpenAI, or Gemini (one line change)
-- **Agent Workflow**: Add/remove nodes in the graph and customize system prompts for specific domains (legal, medical, etc.)
-- **PDF Conversion**: Replace PyMuPDF with Docling, PaddleOCR, or other tools
-- **Embedding Models**: Change dense/sparse embedding models via config
-
-See the [Modular Architecture](#modular-architecture) section for details on how the system is organized and the [Installation & Usage](#installation--usage) section to get started.
+- 💬 **对话记忆**：在多轮提问间保持上下文，实现更自然的对话体验
+- 🔄 **问题澄清**：自动改写含糊的问题，或在需要时向用户询问补充信息
+- 🔍 **分层索引**：先搜索更小更精确的子块（Child），再按需取回更大的父块（Parent）作为上下文
+- 🤖 **智能体编排**：使用 LangGraph 协调并编排整个工作流
+- 🧠 **智能评估**：在更细粒度（chunk 级）上评估检索结果的相关性
+- ✅ **自我纠错**：当初次结果不足时，自动重新检索
+- 🔀 **多智能体 Map-Reduce**：将复杂问题拆分为并行子问题，最后聚合为完整答案
 
 ---
 
-This approach combines the **precision of small chunks** with the **contextual richness of large chunks**, while understanding conversation flow, resolving unclear queries, and handling multi-faceted questions through parallel agent processing. The **modular architecture** ensures every component—from document processing to retrieval logic—can be customized without breaking the system.
+### 🎯 使用本仓库的两种方式
+
+**1️⃣ 学习路径：交互式 Notebook**  
+循序渐进的教程，适合理解核心概念。如果你刚接触 Agentic RAG 或想快速上手实验，建议从这里开始。内容聚焦于关键流程，避免过多高级特性以保持简单清晰。
+
+**2️⃣ 构建路径：模块化工程（Project）**  
+模块化架构，每个组件都可以独立替换。如果你希望构建真实应用或按需深度定制系统，推荐使用该路径。
+
+**你可以自定义的内容示例：**
+- **LLM Provider**：从 Ollama 切换到 Claude / OpenAI / Gemini（通常只需改一行）
+- **Agent 工作流**：增删图中的节点，或为特定领域（法律/医疗等）调整系统提示词
+- **PDF 转换**：将 PyMuPDF 替换为 Docling、PaddleOCR 等工具
+- **Embedding 模型**：通过配置替换 dense/sparse 的 embedding 模型
+
+系统组织方式详见 [模块化架构](#modular-architecture)；开始使用请见 [安装与使用](#installation--usage)。
 
 ---
 
-## Why This Repo?
-
-Most RAG tutorials show basic concepts but lack production readiness. This repository bridges that gap by providing **both learning materials and deployable code**:
-
-❌ **Typical RAG repos:**
-- Simple pipelines that trade off precision vs context
-- No conversation memory
-- Static, non-adaptive retrieval
-- Hard to customize for your use case
-- No UI interface
-- Single-threaded query processing
-
-✅ **This repo:**
-- **Two learning paths**: Interactive notebook AND modular project
-- **Hierarchical indexing** for precision + context
-- **Conversation memory** for natural dialogue
-- **Human-in-the-loop** query clarification
-- **Multi-Agent Map-Reduce** for parallel processing of complex queries
-- **Modular architecture** - swap any component
-- **Provider-agnostic** - use any LLM (Ollama, OpenAI, Gemini, Claude)
-- **UI interface** - end-to-end Gradio app with document management
+这种方案将**小 chunk 的检索精度**与**大 chunk 的上下文完整性**结合起来，同时还能理解对话上下文、处理不清晰的问题，并通过并行智能体处理多维度提问。借助**模块化架构**，从文档处理到检索逻辑的每个组件都可以独立替换与定制。
 
 ---
 
-## How It Works
+## 为什么做这个仓库？
 
-### Document Preparation: Hierarchical Indexing
+多数 RAG 教程只覆盖基础概念，却缺少面向生产的关键能力。本仓库旨在填补这条鸿沟：同时提供**学习材料**与**可部署的代码**：
 
-Before queries can be processed, documents are split twice for optimal retrieval:
+❌ **典型的 RAG 仓库：**
+- 简单流水线，在“精度 vs 上下文”之间被迫取舍
+- 没有对话记忆
+- 检索策略静态、缺少自适应
+- 难以按你的场景进行定制
+- 没有 UI
+- 查询处理单线程，难以扩展复杂问题
 
-- **Parent Chunks**: Large sections based on Markdown headers (H1, H2, H3)
-- **Child Chunks**: Small, fixed-size pieces derived from parents
-
-This approach combines the **precision of small chunks** for search with the **contextual richness of large chunks** for answer generation.
+✅ **本仓库：**
+- **两种学习路径**：交互式 Notebook + 模块化工程
+- **分层索引**：兼顾精度与上下文
+- **对话记忆**：更自然的多轮对话
+- **Human-in-the-loop** 问题澄清
+- **多智能体 Map-Reduce**：并行处理复杂问题
+- **模块化架构**：组件可替换
+- **Provider-agnostic**：可接入任意 LLM（Ollama / OpenAI / Gemini / Claude）
+- **UI 界面**：端到端 Gradio 应用，支持文档管理
 
 ---
 
-### Query Processing: Four-Stage Intelligent Workflow
+<a id="how-it-works"></a>
+## 工作原理
+
+### 文档准备：分层索引
+
+在处理查询前，文档会被切分两次，以获得更好的检索效果：
+
+- **父块（Parent Chunks）**：基于 Markdown 标题（H1/H2/H3）切分得到的大块内容
+- **子块（Child Chunks）**：从父块派生出的固定大小小块内容
+
+这种方式让检索使用**小块的精度**，而回答生成使用**大块的上下文完整性**。
+
+---
+
+### 查询处理：四阶段智能流程
 ```
-User Query → Conversation Analysis → Query Clarification →
-Agent Reasoning → Search Child Chunks → Evaluate Relevance →
-(If needed) → Retrieve Parent Chunks → Generate Answer → Return Response
+用户问题 → 对话分析 → 问题澄清 →
+智能体推理 → 搜索子块 → 相关性评估 →
+（如有需要）→ 取回父块 → 生成答案 → 返回响应
 ```
 
-#### Stage 1: Conversation Understanding
-- Analyzes recent conversation history to extract context
-- Maintains conversational continuity across multiple questions
+#### 阶段 1：对话理解
+- 分析近期对话历史，提取必要上下文
+- 在多轮提问间保持对话连续性
 
-#### Stage 2: Query Clarification
+#### 阶段 2：问题澄清
 
-The system intelligently processes the user's query:
-1. **Resolves references** - Converts "How do I update it?" → "How do I update SQL?"
-2. **Splits complex questions** - Breaks multi-part questions into focused sub-queries
-3. **Detects unclear queries** - Identifies nonsense, insults, or vague questions
-4. **Requests clarification** - Uses human-in-the-loop to pause and ask for details
-5. **Rewrites for retrieval** - Optimizes query with specific, keyword-rich language
+系统会对用户问题进行智能处理：
+1. **消解指代**：将 “How do I update it?” → “How do I update SQL?”
+2. **拆分复杂问题**：把多部分问题拆成更聚焦的子问题
+3. **识别不清晰问题**：检测无意义/辱骂/过于模糊的提问
+4. **请求澄清**：通过 Human-in-the-loop 暂停流程并向用户询问细节
+5. **为检索改写**：用更具体、更关键词化的表达优化检索查询
 
-#### Stage 3: Intelligent Retrieval
+#### 阶段 3：智能检索
 
-**Multi-Agent Map-Reduce Architecture:**
+**多智能体 Map-Reduce 架构：**
 
-When the query analysis stage identifies multiple distinct questions (either explicitly asked or decomposed from a complex query), the system automatically spawns parallel agent subgraphs using LangGraph's `Send` API. Each agent independently processes one question through the full retrieval workflow:
+当“问题分析”阶段识别出多个相互独立的问题（用户显式提出，或由复杂问题拆分得到）时，系统会使用 LangGraph 的 `Send` API 自动生成并行的智能体子图。每个智能体会独立完成一次完整的检索流程：
 
-1. Agent searches child chunks for precision
-2. Evaluates if results are sufficient
-3. Fetches parent chunks for context if needed
-4. Extracts final answer from conversation
-5. Self-corrects and re-queries if insufficient
+1. 搜索子块以获得更高精度
+2. 评估结果是否足够
+3. 如有需要，取回父块补足上下文
+4. 从对话中提取最终答案
+5. 若仍不足，进行自我纠错并重新检索
 
-All agent responses are then aggregated into a unified answer.
+最后会将所有智能体的回答聚合为一个统一答案。
 
-**Example:** *"What is JavaScript? What is Python?"* → 2 parallel agents execute simultaneously
+**示例：** *“What is JavaScript? What is Python?”* → 同时运行 2 个并行智能体
 
-**Single question workflow:**
-For simple queries, a single agent executes the retrieval workflow without parallelization.
+**单问题流程：**  
+对于简单问题，仅运行一个智能体，不做并行拆分。
 
-#### Stage 4: Response Generation
+#### 阶段 4：回答生成
 
-The system synthesizes information from retrieved chunks (or multiple agents) into a coherent, accurate answer that directly addresses the user's question.
+系统会将检索到的子块/父块信息（或多个智能体的结果）综合成一份连贯、准确的答案，直接回应用户的问题。
 
 ---
 
-## LLM Provider Configuration
+<a id="llm-provider-configuration"></a>
+## LLM 提供方配置
 
-This system is **provider-agnostic** - you can use any LLM supported by LangChain. Choose the option that best fits your needs:
+本系统是 **provider-agnostic（提供方无关）** 的——你可以使用 LangChain 支持的任意 LLM。请选择最符合你需求的方案：
 
-### Ollama (Local - Recommended for Development)
+### Ollama（本地 - 推荐用于开发）
 
-**Install Ollama and download the model:**
+**安装 Ollama 并下载模型：**
 
 ```bash
 # Install Ollama from https://ollama.com
 ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```
 
-**Python code:**
+**Python 代码：**
 
 ```python
 from langchain_ollama import ChatOllama
@@ -173,15 +176,15 @@ llm = ChatOllama(model="qwen3:4b-instruct-2507-q4_K_M", temperature=0)
 
 ---
 
-### Google Gemini (Cloud - Recommended for Production)
+### Google Gemini（云端 - 推荐用于生产）
 
-**Install the package:**
+**安装依赖包：**
 
 ```bash
 pip install -qU langchain-google-genai
 ```
 
-**Python code:**
+**Python 代码：**
 
 ```python
 import os
@@ -197,7 +200,7 @@ llm = ChatGoogleGenerativeAI(model="gemini-2.0-flash-exp", temperature=0)
 ### OpenAI / Anthropic Claude
 
 <details>
-<summary>Click to expand</summary>
+<summary>点击展开</summary>
 
 **OpenAI:**
 ```bash
@@ -227,22 +230,23 @@ llm = ChatAnthropic(model="claude-3-5-sonnet-20241022", temperature=0)
 
 ---
 
-### Important Notes
+### 重要说明
 
-- **All providers** work with the exact same code - only the LLM initialization changes
-- **Cost considerations:** Cloud providers charge per token, while Ollama is free but requires local compute
+- **所有提供方** 都可使用同一套代码；你只需要更改 LLM 的初始化部分
+- **成本考量：** 云端提供方按 token 计费；Ollama 通常免费但需要本地算力
 
-**💡 Recommendation:** Start with Ollama for development, then switch to Google Gemini or OpenAI for production.
+**💡 建议：** 开发阶段先用 Ollama，生产再切换到 Google Gemini 或 OpenAI。
 
 ---
 
-## Implementation
+<a id="implementation"></a>
+## 实现细节
 
-Additional details and extended explanations are available in the notebook [here](Agentic_Rag_For_Dummies.ipynb)
+更多细节与扩展说明请参见该 notebook：[Agentic_Rag_For_Dummies.ipynb](Agentic_Rag_For_Dummies.ipynb)
 
-### Step 1: Initial Setup and Configuration
+### 步骤 1：初始设置与配置
 
-Define paths and initialize core components.
+定义路径并初始化核心组件。
 
 ```python
 import os
@@ -276,9 +280,9 @@ client = QdrantClient(path="qdrant_db")
 
 ---
 
-### Step 2: Configure Vector Database
+### 步骤 2：配置向量数据库
 
-Set up Qdrant to store child chunks with hybrid search capabilities.
+配置 Qdrant，用于存储子块并支持混合检索（dense + sparse）。
 
 ```python
 from qdrant_client.http import models as qmodels
@@ -308,9 +312,9 @@ def ensure_collection(collection_name):
 
 ---
 
-### Step 3: PDFs to Markdown
+### 步骤 3：PDF 转 Markdown
 
-Convert the PDFs to Markdown. For more details about other techniques use this companion [notebook](pdf_to_md.ipynb)
+将 PDF 转换为 Markdown。关于更多替代方案与细节，请参考配套 [notebook](pdf_to_md.ipynb)。
 
 ```python
 import os
@@ -342,9 +346,9 @@ pdfs_to_markdowns(f"{DOCS_DIR}/*.pdf")
 
 ---
 
-### Step 4: Hierarchical Document Indexing
+### 步骤 4：分层文档索引
 
-Process documents with the Parent/Child splitting strategy.
+使用父块/子块切分策略处理文档并建立索引。
 
 ```python
 import os
@@ -510,9 +514,9 @@ index_documents()
 
 ---
 
-### Step 5: Define Agent Tools
+### 步骤 5：定义 Agent 工具
 
-Create the retrieval tools the agent will use.
+创建智能体将使用的检索工具。
 
 ```python
 import json
@@ -570,9 +574,9 @@ llm_with_tools = llm.bind_tools([search_child_chunks, retrieve_parent_chunks])
 
 ---
 
-### Step 6: Define System Prompts
+### 步骤 6：定义系统提示词
 
-Define the system prompts for conversation summarization, query analysis, RAG agent reasoning, and response aggregation.
+定义用于对话总结、问题分析、RAG 智能体推理与回答聚合的系统提示词。
 
 ```python
 def get_conversation_summary_prompt() -> str:
@@ -680,9 +684,9 @@ If there's no useful information available, simply say: "I couldn't find any inf
 
 ---
 
-### Step 7: Define State and Data Models
+### 步骤 7：定义状态与数据模型
 
-Create the state structure for conversation tracking and agent execution.
+创建用于对话追踪与智能体执行的状态结构。
 
 ```python
 from langgraph.graph import MessagesState
@@ -719,9 +723,9 @@ class QueryAnalysis(BaseModel):
 
 ---
 
-### Step 8: Build Graph Node Functions
+### 步骤 8：构建图节点函数
 
-Create the processing nodes for the LangGraph workflow.
+为 LangGraph 工作流实现各处理节点。
 
 ```python
 from langgraph.types import Send
@@ -849,19 +853,19 @@ def aggregate_responses(state: State):
     return {"messages": [AIMessage(content=synthesis_response.content)]}
 ```
 
-**Why this architecture?**
-- **Summarization** maintains conversational context without overwhelming the LLM
-- **Query rewriting** ensures search queries are precise and unambiguous, using context intelligently
-- **Human-in-the-loop** catches unclear queries before wasting retrieval resources
-- **Parallel execution** with `Send` API spawns independent agent subgraphs for each sub-question
-- **Answer extraction** ensures we get clean final answers from agent tool-calling conversations
-- **Aggregation** merges all parallel results into a coherent single response
+**为什么要这样设计？**
+- **总结（Summarization）** 在不让 LLM 负担过重的前提下保留对话上下文
+- **问题改写（Query rewriting）** 让检索查询更精确、无歧义，并按需使用上下文
+- **Human-in-the-loop** 在浪费检索资源之前拦截不清晰的提问
+- **并行执行**：通过 `Send` API 为每个子问题生成独立的智能体子图
+- **答案提取**：从包含工具调用的智能体对话中提取“干净”的最终答案
+- **聚合**：将所有并行结果合并为一个连贯的最终回复
 
 ---
 
-### Step 9: Build the LangGraph Agent
+### 步骤 9：构建 LangGraph Agent
 
-Assemble the complete workflow graph with conversation memory and multi-agent architecture.
+组装完整的工作流图，包含对话记忆与多智能体架构。
 
 ```python
 from langgraph.graph import START, END, StateGraph
@@ -909,34 +913,34 @@ agent_graph = graph_builder.compile(
 )
 ```
 
-**Graph architecture explained:**
+**图结构说明：**
 
-**Agent Subgraph** (processes individual questions):
-- START → `agent` (invoke LLM with tools)
-- `agent` → `tools` (if tool calls needed) OR `extract_answer` (if done)
-- `tools` → `agent` (return tool results)
-- `extract_answer` → END (clean final answer)
+**Agent 子图**（处理单个问题）：
+- START → `agent`（调用带工具的 LLM）
+- `agent` → `tools`（需要工具调用时）或 `extract_answer`（已完成时）
+- `tools` → `agent`（回传工具结果）
+- `extract_answer` → END（提取干净的最终答案）
 
-**Main Graph** (orchestrates complete workflow):
-1. START → `summarize` (extract conversation context from history)
-2. `summarize` → `analyze_rewrite` (rewrite query with context, check clarity)
-3. `analyze_rewrite` → `human_input` (if unclear) OR spawn parallel `process_question` agents (if clear)
-4. `human_input` → `analyze_rewrite` (after user provides clarification)
-5. All `process_question` agents → `aggregate` (merge all responses)
-6. `aggregate` → END (return final synthesized answer)
+**主图**（编排完整流程）：
+1. START → `summarize`（从历史中提取对话上下文）
+2. `summarize` → `analyze_rewrite`（结合上下文改写问题，并判断是否清晰）
+3. `analyze_rewrite` → `human_input`（不清晰则等待澄清）或生成并行 `process_question` 智能体（清晰则继续）
+4. `human_input` → `analyze_rewrite`（用户补充后继续改写/判断）
+5. 所有 `process_question` 智能体 → `aggregate`（合并所有回答）
+6. `aggregate` → END（返回最终综合回答）
 
-**Key features:**
-- **Parallel execution**: Multiple agent subgraphs run simultaneously using LangGraph's `Send` API
-- **Human-in-the-loop**: Graph pauses at `human_input` node when queries are unclear
-- **Conversation memory**: `InMemorySaver` checkpointer maintains state across interactions
+**关键特性：**
+- **并行执行**：使用 LangGraph 的 `Send` API 同时运行多个智能体子图
+- **Human-in-the-loop**：当问题不清晰时，工作流会在 `human_input` 节点暂停
+- **对话记忆**：通过 `InMemorySaver` checkpointer 在多轮交互间保留状态
 
-The architecture flow diagram can be viewed [here](./assets/agentic_rag_workflow.png)
+架构流程图见：[./assets/agentic_rag_workflow.png](./assets/agentic_rag_workflow.png)
 
 ---
 
-### Step 10: Create Chat Interface
+### 步骤 10：创建聊天界面
 
-Build a Gradio interface with conversation persistence and human-in-the-loop support. For a complete end-to-end pipeline Gradio interface, including document ingestion, please refer to the project folder
+使用 Gradio 构建支持会话持久化与 Human-in-the-loop 的界面。若想要包含文档摄取在内的端到端 Gradio 应用，请参考 `project/` 目录。
 
 
 ```python
@@ -981,15 +985,16 @@ with gr.Blocks() as demo:
 demo.launch(theme=gr.themes.Citrus())
 ```
 
-**You're done!** You now have a fully functional Agentic RAG system with conversation memory and query clarification.
+**完成！** 现在你已经拥有一个具备对话记忆与问题澄清能力、可完整运行的 Agentic RAG 系统。
 
 ---
 
-## Modular Architecture
+<a id="modular-architecture"></a>
+## 模块化架构
 
-The app (`project/` folder) is organized in modular components that can be easily customized:
+应用（`project/` 目录）按模块组织，便于替换与定制：
 
-### 📂 Project Structure
+### 📂 工程结构
 ```
 project/
 ├── app.py                    # Main Gradio application entry point
@@ -1015,52 +1020,53 @@ project/
     └── gradio_app.py         # Gradio interface components
 ```
 
-### 🔧 Customization Points
+### 🔧 可定制点
 
-#### **Configuration (`config.py`)**
-- **LLM Provider & Model**: Switch between Ollama, Claude, OpenAI, or Gemini
-- **Embedding Model**: Configure embedding model for vector representations
-- **Chunk Sizes**: Adjust child and parent chunk dimensions for optimal retrieval
+#### **配置（`config.py`）**
+- **LLM Provider & Model**：在 Ollama、Claude、OpenAI、Gemini 之间切换
+- **Embedding Model**：配置用于向量表示的 embedding 模型
+- **Chunk Sizes**：调整子块/父块大小以优化检索效果
 
-#### **RAG Agent (`rag_agent/`)**
-- **Workflow Customization**: Add or remove nodes and edges to modify the agent flow
-- **System Prompts**: Tailor prompts in `prompts.py` for domain-specific applications
-- **Retrieval Tools**: Extend or modify tools in `tools.py` to enhance retrieval capabilities
-- **Graph Logic**: Customize conditional routing in `edges.py` and node processing in `nodes.py`
+#### **RAG Agent（`rag_agent/`）**
+- **工作流定制**：增删节点与边，调整智能体流程
+- **系统提示词**：在 `prompts.py` 中为特定领域场景定制提示词
+- **检索工具**：在 `tools.py` 中扩展/修改工具以增强检索能力
+- **图逻辑**：在 `edges.py` 中自定义条件路由，在 `nodes.py` 中自定义节点处理逻辑
 
-#### **Document Processing**
-- **Markdown Conversion** (`util.py`): Replace PDF conversion tools with alternatives (e.g., Docling, PaddleOCR). More details [here](pdf_to_md.ipynb)
-- **Chunking Strategy** (`document_chunker.py`): Implement custom chunking algorithms (e.g., semantic or hybrid approaches)
+#### **文档处理**
+- **Markdown 转换**（`util.py`）：将 PDF 转换工具替换为其他方案（如 Docling、PaddleOCR）。更多细节见 [pdf_to_md.ipynb](pdf_to_md.ipynb)
+- **切块策略**（`document_chunker.py`）：实现自定义切块算法（如语义切块或混合策略）
 
-This modular design ensures flexibility for experimenting with different RAG techniques, LLM providers, and document processing pipelines.
+模块化设计让你可以更灵活地试验不同的 RAG 技术、LLM 提供方与文档处理流水线。
 
-More details available [here](./project/README.md).
+更多细节请见 [./project/README.md](./project/README.md)。
 
-## Installation & Usage
+<a id="installation--usage"></a>
+## 安装与使用
 
-Sample pdf files can be found here: [javascript](https://www.tutorialspoint.com/javascript/javascript_tutorial.pdf), [blockchain](https://blockchain-observatory.ec.europa.eu/document/download/1063effa-59cc-4df4-aeee-d2cf94f69178_en?filename=Blockchain_For_Beginners_A_EUBOF_Guide.pdf), [microservices](https://cdn.studio.f5.com/files/k6fem79d/production/5e4126e1cefa813ab67f9c0b6d73984c27ab1502.pdf), [fortinet](https://www.commoncriteriaportal.org/files/epfiles/Fortinet%20FortiGate_EAL4_ST_V1.5.pdf(320893)_TMP.pdf)  
+示例 PDF 可从以下链接获取：[javascript](https://www.tutorialspoint.com/javascript/javascript_tutorial.pdf)、[blockchain](https://blockchain-observatory.ec.europa.eu/document/download/1063effa-59cc-4df4-aeee-d2cf94f69178_en?filename=Blockchain_For_Beginners_A_EUBOF_Guide.pdf)、[microservices](https://cdn.studio.f5.com/files/k6fem79d/production/5e4126e1cefa813ab67f9c0b6d73984c27ab1502.pdf)、[fortinet](https://www.commoncriteriaportal.org/files/epfiles/Fortinet%20FortiGate_EAL4_ST_V1.5.pdf(320893)_TMP.pdf)  
 
-### Option 1: Quickstart Notebook (Recommended for Testing)
+### 方案 1：快速开始 Notebook（推荐用于试用/测试）
 
-The easiest way to get started:
+最快的上手方式：
 
-**Running in Google Colab:**
-1. Click the **Open in Colab** badge at the top of this README
-2. Create a `docs/` folder in the file browser
-3. Upload your pdf files to the `docs/` folder
-4. Run all cells from top to bottom
-5. The chat interface will appear at the end
+**在 Google Colab 中运行：**
+1. 点击本 README 顶部的 **Open in Colab** 徽章
+2. 在文件浏览器中新建 `docs/` 文件夹
+3. 将 PDF 上传到 `docs/` 文件夹
+4. 从上到下运行所有单元格
+5. 最后会出现聊天界面
 
-**Running Locally (Jupyter/VSCode):**
-1. Install dependencies first `pip install -r requirements.txt`
-2. Open the notebook in your preferred environment
-3. Add your pdf files to the `docs/` folder
-4. Run all cells from top to bottom
-5. The chat interface will appear at the end
+**本地运行（Jupyter/VSCode）：**
+1. 先安装依赖：`pip install -r requirements.txt`
+2. 在你偏好的环境中打开该 notebook
+3. 将 PDF 放到 `docs/` 文件夹
+4. 从上到下运行所有单元格
+5. 最后会出现聊天界面
 
-### Option 2: Full Python Project (Recommended for Development)
+### 方案 2：完整 Python 项目（推荐用于开发）
 
-#### 1. Install Dependencies
+#### 1. 安装依赖
 
 ```bash
 # Clone the repository
@@ -1080,50 +1086,50 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 2. Run the Application
+#### 2. 运行应用
 
 ```bash
 python app.py
 ```
 
-#### 3. Ask Questions
+#### 3. 开始提问
 
-Open the local URL (e.g., `http://127.0.0.1:7860`) to start chatting.
+打开本地地址（例如 `http://127.0.0.1:7860`）即可开始聊天。
 
 ---
 
-### Option 3: Docker Deployment 
+### 方案 3：Docker 部署
 
-> ⚠️ **System Requirements**: Docker deployment requires **at least 8GB of RAM** allocated to Docker. The Ollama model (`qwen3:4b-instruct-2507-q4_K_M`) needs approximately 3.3GB of memory to run.
+> ⚠️ **系统要求**：Docker 部署需要为 Docker 分配**至少 8GB 内存**。Ollama 模型（`qwen3:4b-instruct-2507-q4_K_M`）运行大约需要 3.3GB 内存。
 
-#### Prerequisites
+#### 前置条件
 
-- Docker installed on your system ([Get Docker](https://docs.docker.com/get-docker/))
-- Docker Desktop configured with at least 8GB of RAM (Settings → Resources → Memory)
+- 系统已安装 Docker（[Get Docker](https://docs.docker.com/get-docker/)）
+- Docker Desktop 已配置至少 8GB 内存（Settings → Resources → Memory）
 
-#### 1. Build the Docker Image
+#### 1. 构建 Docker 镜像
 
 ```bash
 docker build -f project/Dockerfile -t agentic-rag .
 ```
 
-#### 2. Run the Container
+#### 2. 运行容器
 
 ```bash
 docker run --name rag-assistant -p 7860:7860 agentic-rag
 ```
 
-> ⚠️ **Performance Note**: Docker deployment may be 20-50% slower than running Python locally, especially on Windows/Mac, due to virtualization overhead and I/O operations. This is normal and expected. For maximum performance during development, consider using Option 2 (Full Python Project).
+> ⚠️ **性能提示**：Docker 部署可能比本地直接运行 Python 慢 20–50%（尤其是 Windows/Mac），主要受虚拟化开销与 I/O 影响。这属于正常现象。开发阶段如需更高性能，建议使用方案 2（完整 Python 项目）。
 
-**Optional: Enable GPU acceleration** (NVIDIA GPU only):
+**可选：启用 GPU 加速**（仅 NVIDIA GPU）：
 
-If you have an NVIDIA GPU and [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) installed:
+如果你有 NVIDIA GPU，并已安装 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html)：
 
 ```bash
 docker run --gpus all --name rag-assistant -p 7860:7860 agentic-rag
 ```
 
-**Common Docker commands:**
+**常用 Docker 命令：**
 
 ```bash
 # Stop the container
@@ -1142,59 +1148,60 @@ docker rm rag-assistant
 docker rm -f rag-assistant
 ```
 
-#### 3. Access the Application
+#### 3. 访问应用
 
-Once the container is running and you see:
+容器启动后，若看到：
 ```
 🚀 Launching RAG Assistant...
 * Running on local URL:  http://0.0.0.0:7860
 ```
 
-Open your browser and navigate to:
+在浏览器中打开：
 ```
 http://localhost:7860
 ```
 
-### Example Conversations
+### 示例对话
 
-**With Conversation Memory:**
+**带对话记忆：**
 ```
-User: "How do I install SQL?"
-Agent: [Provides installation steps from documentation]
+用户："如何安装 SQL？"
+智能体：[基于文档给出安装步骤]
 
-User: "How do I update it?"
-Agent: [Understands "it" = SQL, provides update instructions]
+用户："那我该怎么更新它？"
+智能体：[理解“它”= SQL，并给出更新步骤]
 ```
 
-**With Query Clarification:**
+**带问题澄清：**
 ```
-User: "Tell me about that thing"
-Agent: "I need more information. What specific topic are you asking about?"
+用户："跟我说说那个东西"
+智能体："我需要更多信息。你具体想问哪个主题？"
 
-User: "The installation process for PostgreSQL"
-Agent: [Retrieves and answers with specific information]
+用户："PostgreSQL 的安装流程"
+智能体：[检索并给出更具体的回答]
 ```
 
 ---
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## 故障排查
 
-| Area | Common Problems | Suggested Solutions |
+| 领域 | 常见问题 | 建议解决方案 |
 |------|----------------|------------------|
-| **Model Selection** | - Responses ignore instructions<br>- Tools (retrieval/search) used incorrectly<br>- Poor context understanding<br>- Hallucinations or incomplete aggregation | - Use more capable LLMs<br>- Prefer models 7B+ for better reasoning<br>- Consider cloud-based models if local models are limited |
-| **System Prompt Behavior** | - Model answers without retrieving documents<br>- Query rewriting loses context<br>- Aggregation introduces hallucinations | - Make retrieval explicit in system prompts<br>- Keep query rewriting close to user intent<br>- Enforce strict aggregation rules |
-| **Retrieval Configuration** | - Relevant documents not retrieved<br>- Too much irrelevant information | - Increase retrieved chunks (`k`) or lower similarity thresholds to improve recall<br>- Reduce `k` or increase thresholds to improve precision |
-| **Chunk Size / Document Splitting** | - Answers lack context or feel fragmented<br>- Retrieval is slow or embedding costs are high | - Increase chunk & parent sizes for more context<br>- Decrease chunk sizes to improve speed and reduce costs |
-| **Temperature & Consistency** | - Responses inconsistent or overly creative<br>- Responses too rigid or repetitive | - Set temperature to `0` for factual, consistent output<br>- Slightly increase temperature for summarization or analysis tasks |
-| **Embedding Model Quality** | - Poor semantic search<br>- Weak performance on domain-specific or multilingual docs | - Use higher-quality or domain-specific embeddings<br>- Re-index all documents after changing embeddings |
+| **模型选择** | - 回复不遵循指令<br>- 工具（检索/搜索）使用不正确<br>- 上下文理解较弱<br>- 幻觉或聚合不完整 | - 使用更强的 LLM<br>- 推理任务优先选择 7B+ 模型<br>- 本地模型能力不足时可考虑云端模型 |
+| **系统提示词行为** | - 未检索文档就直接回答<br>- 问题改写丢失上下文<br>- 聚合阶段引入幻觉 | - 在系统提示词中明确要求检索<br>- 问题改写尽量贴近用户原意<br>- 对聚合输出设置更严格的约束 |
+| **检索配置** | - 没检索到相关文档<br>- 无关信息过多 | - 增加召回数量（`k`）或降低相似度阈值以提升召回率<br>- 减小 `k` 或提高阈值以提升精确率 |
+| **切块 / 文档拆分** | - 回答缺少上下文、显得碎片化<br>- 检索慢或 embedding 成本高 | - 增大 chunk 与 parent 大小以获得更多上下文<br>- 减小 chunk 以提升速度并降低成本 |
+| **温度与一致性** | - 回复不稳定或过于发散<br>- 回复过于死板、重复 | - 将 temperature 设为 `0` 以获得更一致的事实型输出<br>- 做总结/分析时可适当提高 temperature |
+| **Embedding 模型质量** | - 语义检索效果差<br>- 在专业领域或多语言文档上表现弱 | - 使用更高质量或领域专用 embedding<br>- 更换 embedding 后重新索引全部文档 |
 ---
 
-## License
+## 许可证
 
-MIT License - Feel free to use this for learning and building your own projects!
+MIT License —— 欢迎用于学习和构建你自己的项目！
 
 ---
 
-## Contributing
+## 参与贡献
 
-Contributions are welcome, open an issue or submit a pull request!
+欢迎贡献：请提 Issue 或提交 Pull Request！

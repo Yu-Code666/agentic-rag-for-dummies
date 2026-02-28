@@ -1,0 +1,38 @@
+# Repomix-specific ignore patterns (gitignore syntax)
+
+# VCS / tooling
+.git/
+
+# Python virtualenvs
+venv/
+.venv/
+env/
+.env/
+
+# Python caches / bytecode
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Project runtime data (gitignored but keep explicit here)
+qdrant_db/
+parent_store/
+docs/
+markdown/
+markdown_docs/
+
+# Logs and local secrets
+*.log
+.env.*
+
+# Binary assets (Repomix won't include contents, but excluding keeps the structure cleaner)
+assets/
+*.png
+*.gif
+*.jpg
+*.jpeg
+*.pdf
+
